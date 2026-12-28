@@ -95,7 +95,7 @@
       "name": "수작계 원하던바다 별내본점 리뷰 이벤트 혜택은 무엇인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "메뉴 5만 원 이상 주문 시 인스타그램 피드에 @wantsea312 짧은 영상 태그 + 팔로우, 네이버 짧은 영상 영수증 리뷰 작성을 두 가지 모두 하면 갓 튀긴 바삭 치킨 1마리를 테이블당 1마리 서비스합니다. 판매하지 않는 시크릿 메뉴입니다."
+        "text": "메뉴 5만 원 이상 주문 시 인스타그램 피드에 @wantsea312 짧은 영상 태그 + 팔로우, 네이버 짧은 영상 영수증 리뷰 작성을 두 가지 모두 하면 갓 튀긴 바삭 치킨 1마리를 테이블당 1마리 서비스합니다. 판매하지 않는 시크릿 메뉴이며, 팔로우 유지 시 다음 방문 소주·음료 1병 무료 혜택이 있습니다."
       }
     }
   ]
@@ -821,6 +821,17 @@
     color: rgba(255, 255, 255, 0.86);
   }
   .review-foot strong { color: #FDE68A; }
+  .review-keep {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px dashed rgba(251, 191, 36, 0.55);
+    color: #FDE68A;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+  }
   .event-grid.single { grid-template-columns: 1fr; margin-top: 12px; }
 
   /* Instagram reel card */
@@ -848,8 +859,8 @@
     content: "";
     position: absolute;
     left: 0; right: 0; bottom: 0;
-    height: 38%;
-    background: linear-gradient(180deg, rgba(7, 16, 26, 0) 0%, rgba(7, 16, 26, 0.98) 24%, #07101A 100%);
+    height: 36%;
+    background: linear-gradient(180deg, rgba(7, 16, 26, 0) 0%, #07101A 8%);
     pointer-events: none;
   }
   .reel-label {
@@ -1240,6 +1251,7 @@
           <span><strong>테이블당 1마리</strong> · 판매하지 않는 시크릿 메뉴</span>
           <span>두 가지 화면을 직원에게 보여 주시면 바로 드립니다!</span>
         </div>
+        <p class="review-keep">🎁 팔로우 유지 시 다음 방문 소주·음료 1병 무료!</p>
       </div>
       <div class="event-grid single">
         <div class="event-card">
