@@ -24,6 +24,8 @@
   "url": "https://wonhadeonbada.com",
   "sameAs": [
     "https://www.instagram.com/wantsea312/",
+    "https://www.youtube.com/channel/UCW9c9bMpM7CVx55hsYh0I3w",
+    "https://clip.naver.com/@wonhadeonbada",
     "https://m.place.naver.com/restaurant/2051240151/home",
     "https://maps.google.com/?cid=7397705245024868674"
   ],
@@ -897,7 +899,7 @@
   /* Real reviews & Instagram */
   .review-showcase {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
   }
   .review-stat-card {
@@ -962,8 +964,39 @@
     font-weight: 800;
     white-space: nowrap;
   }
+  /* Short-form official channels */
+  .channel-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .channel-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .channel-icon {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--surface-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+  }
+  .channel-link strong { display: block; font-size: 14px; }
+  .channel-link small { display: block; font-size: 11.5px; color: var(--ink-muted); }
+  .channel-arrow { margin-left: auto; font-size: 12px; color: var(--ink-muted); white-space: nowrap; }
   @media (max-width: 640px) {
-    .review-showcase { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .review-showcase { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .review-stat-card { padding: 12px 10px; }
     .review-platform { font-size: 11px; }
     .review-score strong { font-size: 25px; }
@@ -972,6 +1005,12 @@
     .review-link { font-size: 11.5px; padding: 7px 6px; }
     .review-link.is-static { padding: 7px 0; }
     .instagram-cta { padding: 14px; }
+    .channel-row { gap: 8px; }
+    .channel-link { padding: 11px 10px; }
+    .channel-arrow { display: none; }
+  }
+  @media (max-width: 420px) {
+    .channel-row { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -1032,7 +1071,7 @@
   <section id="jogaehjim">
     <div class="sec-head">
       <h2>오늘의 국물조개찜</h2>
-      <span>2026.12.28 실사 영상 · 사진</span>
+      <span>2026.12.30 업데이트 · 실사 영상 · 사진</span>
     </div>
     <div class="media-showcase">
       <div class="media-tile is-video">
@@ -1064,18 +1103,32 @@
         <a class="reel-cta" href="https://www.instagram.com/wantsea312/" target="_blank" rel="noopener">@wantsea312 인스타 보기 ↗</a>
       </div>
     </div>
+    <div class="reel-row">
+      <a class="reel-card" href="https://www.instagram.com/wantsea312/" target="_blank" rel="noopener" aria-label="인스타그램에서 겨울 제철 석화찜 릴스 보기">
+        <video autoplay muted loop playsinline preload="metadata" poster="images/oyster-chicken-reel-poster.jpg" aria-label="겨울 제철 석화찜과 리뷰 전용 통닭 인스타 릴스">
+          <source src="images/oyster-chicken-reel-20261229.mp4" type="video/mp4">
+        </video>
+        <span class="reel-label">인스타 릴스 · 겨울 제철 석화찜<span>@wantsea312</span></span>
+      </a>
+      <div class="reel-text">
+        <span class="reel-eyebrow">🦪 겨울 제철 석화찜 릴스</span>
+        <h3>주인공은 석화찜, 통닭은 시크릿 서비스</h3>
+        <p>통통한 겨울 석화찜 한 판을 13초 릴스에 담았어요. 영상 끝에는 리뷰 전용 갓 튀긴 바삭 통닭 안내도 나옵니다.</p>
+        <a class="reel-cta" href="https://www.youtube.com/channel/UCW9c9bMpM7CVx55hsYh0I3w" target="_blank" rel="noopener">▶ 유튜브 쇼츠로 보기 ↗</a>
+      </div>
+    </div>
   </section>
 
   <section id="reviews">
     <div class="sec-head">
       <h2>실제 손님 리뷰</h2>
-      <span>2026.12.28 기준</span>
+      <span>2026.12.30 기준</span>
     </div>
     <div class="review-showcase">
       <div class="review-stat-card">
         <span class="review-platform">네이버 플레이스</span>
-        <div class="review-score"><strong>807</strong><span>건 돌파</span></div>
-        <p>영수증·방문자 리뷰</p>
+        <div class="review-score"><strong>810</strong><span>건 돌파</span></div>
+        <p>방문자 659 · 블로그 148 · 별점 3</p>
         <a class="review-link" href="https://m.place.naver.com/restaurant/2051240151/home" target="_blank" rel="noopener">리뷰 보기 ↗</a>
       </div>
       <div class="review-stat-card">
@@ -1085,9 +1138,15 @@
         <a class="review-link" href="https://maps.google.com/?cid=7397705245024868674" target="_blank" rel="noopener">리뷰 보기 ↗</a>
       </div>
       <div class="review-stat-card">
+        <span class="review-platform">카카오맵</span>
+        <div class="review-score"><strong>127</strong><span>블로그 리뷰</span></div>
+        <p>별점 5.0 · 카카오 후기 1건</p>
+        <a class="review-link" href="https://place.map.kakao.com/948087762" target="_blank" rel="noopener">리뷰 보기 ↗</a>
+      </div>
+      <div class="review-stat-card">
         <span class="review-platform">당근</span>
         <div class="review-score"><strong>4.9</strong><span>점</span></div>
-        <p>후기 98건</p>
+        <p>후기 98건 · 단골 27명</p>
         <span class="review-link is-static">동네 단골 후기</span>
       </div>
     </div>
@@ -1097,6 +1156,18 @@
         <span>손님들이 태그해 주신 짧은 영상과 새 소식을 인스타에서 보세요.</span>
       </div>
       <a class="instagram-btn" href="https://www.instagram.com/wantsea312/" target="_blank" rel="noopener">인스타 바로가기 ↗</a>
+    </div>
+    <div class="channel-row" aria-label="공식 숏폼 채널">
+      <a class="channel-link" href="https://www.youtube.com/channel/UCW9c9bMpM7CVx55hsYh0I3w" target="_blank" rel="noopener">
+        <span class="channel-icon" aria-hidden="true">▶</span>
+        <span><strong>유튜브 쇼츠</strong><small>수작계 원하던바다 별내본점</small></span>
+        <span class="channel-arrow">바로가기 ↗</span>
+      </a>
+      <a class="channel-link" href="https://clip.naver.com/@wonhadeonbada" target="_blank" rel="noopener">
+        <span class="channel-icon" aria-hidden="true">🎬</span>
+        <span><strong>네이버 클립</strong><small>@wonhadeonbada</small></span>
+        <span class="channel-arrow">바로가기 ↗</span>
+      </a>
     </div>
   </section>
 
@@ -1302,6 +1373,8 @@
       <div class="info-links">
         <a class="pill-link" href="https://map.naver.com/p/search/%EC%88%98%EC%9E%91%EA%B3%84%20%EC%9B%90%ED%95%98%EB%8D%98%EB%B0%94%EB%8B%A4%20%EB%B3%84%EB%82%B4%EB%B3%B8%EC%A0%90" target="_blank" rel="noopener">💚 네이버 지도</a>
         <a class="pill-link" href="https://www.instagram.com/wantsea312/" target="_blank" rel="noopener">📸 인스타그램 @wantsea312</a>
+        <a class="pill-link" href="https://www.youtube.com/channel/UCW9c9bMpM7CVx55hsYh0I3w" target="_blank" rel="noopener">▶️ 유튜브 쇼츠</a>
+        <a class="pill-link" href="https://clip.naver.com/@wonhadeonbada" target="_blank" rel="noopener">🎬 네이버 클립</a>
       </div>
     </div>
   </section>
