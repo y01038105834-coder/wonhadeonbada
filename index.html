@@ -1009,6 +1009,239 @@
     .channel-link { padding: 11px 10px; }
     .channel-arrow { display: none; }
   }
+  /* 가성비 단품 포차 메뉴판 배너 */
+  .value-card {
+    background: linear-gradient(135deg, #0D1B2A 0%, #173654 100%);
+    color: #fff;
+    border: 2px solid var(--amber-bright);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 16px;
+  }
+  .value-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--amber-bright);
+    color: #1A1205;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .value-copy h2 {
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: clamp(25px, 6vw, 34px);
+    font-weight: 400;
+    line-height: 1.24;
+    letter-spacing: -0.01em;
+    color: #fff;
+    word-break: keep-all;
+  }
+  .value-copy h2 em { font-style: normal; color: var(--amber-bright); }
+  .value-sub {
+    margin-top: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #FDE68A;
+    word-break: keep-all;
+  }
+  .value-chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .value-chips li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 7px 11px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.92);
+  }
+  .value-chips b { color: var(--amber-bright); font-weight: 800; white-space: nowrap; }
+  .value-zoom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 16px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: none;
+    background: var(--amber-bright);
+    color: #1A1205;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .value-zoom:active { transform: scale(0.97); }
+  .value-media { min-width: 0; }
+  .value-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #07101A;
+    cursor: zoom-in;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .value-frame img { display: block; width: 100%; height: auto; }
+  .value-tap {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(7, 16, 26, 0.86);
+    border: 1px solid rgba(251, 191, 36, 0.65);
+    color: #FDE68A;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.2;
+    pointer-events: none;
+  }
+  .value-frame-cap {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  @media (min-width: 800px) {
+    .value-card {
+      grid-template-columns: minmax(0, 1fr) 420px;
+      align-items: center;
+      gap: 26px;
+      padding: 26px;
+    }
+    .value-frame { height: 578px; }
+    .value-frame img {
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 54%;
+    }
+    .value-frame::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 56px;
+      background: linear-gradient(180deg, rgba(7, 16, 26, 0) 0%, rgba(7, 16, 26, 0.92) 100%);
+      pointer-events: none;
+    }
+    .value-tap {
+      top: auto;
+      right: auto;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 9px 15px;
+      font-size: 13px;
+    }
+    .value-frame-cap { display: none; }
+  }
+
+  /* 메뉴판 라이트박스 */
+  .banner-lb { position: fixed; inset: 0; z-index: 120; background: rgba(4, 9, 15, 0.93); }
+  .banner-lb[hidden] { display: none; }
+  .banner-lb-scroll {
+    position: absolute;
+    inset: 0;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 62px 0 48px;
+  }
+  .banner-lb-inner { width: min(900px, 94vw); margin: 0 auto; }
+  .banner-lb-inner img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .banner-lb-bar {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    right: 62px;
+    z-index: 122;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .banner-lb-bar > * { pointer-events: auto; }
+  .banner-lb-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(7, 16, 26, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 8px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .banner-lb-orig {
+    margin-left: auto;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #FDE68A;
+    background: rgba(7, 16, 26, 0.85);
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    padding: 8px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .banner-lb-close {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 123;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(7, 16, 26, 0.9);
+    color: #fff;
+    font-family: inherit;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .banner-lb-hint {
+    position: fixed;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    z-index: 122;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(7, 16, 26, 0.82);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  @media (max-width: 799px) {
+    .banner-lb-inner { width: 160vw; }
+    .banner-lb-title { display: none; }
+  }
+
   @media (max-width: 420px) {
     .channel-row { grid-template-columns: 1fr; }
   }
@@ -1046,6 +1279,31 @@
       <span>최대 80석 · 연중무휴 영업</span>
     </div>
   </div>
+
+  <section id="value-pocha">
+    <div class="value-card">
+      <div class="value-copy">
+        <span class="value-badge">💥 가성비 해산물 포차 단품</span>
+        <h2>이 가격이 실화야? <em>15,000~25,000원</em> 해산물 포차 단품</h2>
+        <p class="value-sub">전복버터구이 · 바지락술찜 · 백합술찜 · 돌문어찜 · 석화회까지 한눈에</p>
+        <ul class="value-chips">
+          <li>전복버터구이 <b>15,000원</b></li>
+          <li>바지락술찜 <b>15,000원</b></li>
+          <li>백합술찜 <b>20,000원</b></li>
+          <li>돌문어찜 <b>20,000원</b></li>
+          <li>석화회 <b>19,000원</b></li>
+        </ul>
+        <button class="value-zoom" type="button" data-banner-open>🔍 메뉴판 전체 크게 보기</button>
+      </div>
+      <div class="value-media">
+        <button class="value-frame" type="button" data-banner-open aria-label="해산물 포차 단품 메뉴판 전체 크게 보기">
+          <img src="images/pocha-menu-banner-20261231.jpg" width="683" height="2048" loading="eager" decoding="async" alt="해산물 포차 단품 메뉴판 — 전복버터구이 15,000원, 바지락술찜 15,000원, 백합술찜 20,000원, 돌문어찜 20,000원, 석화회 19,000원 등 15,000~25,000원 단품 메뉴 한눈에">
+          <span class="value-tap">🔍 탭해서 크게 보기</span>
+        </button>
+        <p class="value-frame-cap">메뉴판을 누르면 크게 볼 수 있어요</p>
+      </div>
+    </div>
+  </section>
 
   <section id="notice">
     <div class="sec-head">
@@ -1380,6 +1638,20 @@
   </section>
 </main>
 
+<div class="banner-lb" id="bannerLb" role="dialog" aria-modal="true" aria-label="해산물 포차 단품 메뉴판 크게 보기" hidden>
+  <div class="banner-lb-scroll" id="bannerLbScroll">
+    <div class="banner-lb-inner">
+      <img src="images/pocha-menu-banner-20261231.jpg" width="683" height="2048" alt="해산물 포차 단품 전체 메뉴판 — 회, 포차 메뉴 12종 가격">
+    </div>
+  </div>
+  <div class="banner-lb-bar">
+    <span class="banner-lb-title">해산물 포차 단품 메뉴판</span>
+    <a class="banner-lb-orig" href="images/pocha-menu-banner-20261231.jpg" target="_blank" rel="noopener">원본 새 창 ↗</a>
+  </div>
+  <button class="banner-lb-close" id="bannerLbClose" type="button" aria-label="닫기">✕</button>
+  <span class="banner-lb-hint">✕ 를 누르면 닫기 · 두 손가락으로 벌려 더 크게</span>
+</div>
+
 <nav class="bottom-bar" aria-label="빠른 연결">
   <div class="bottom-inner">
     <a class="bar-btn bar-call" href="tel:031-522-5262">📞 전화 예약</a>
@@ -1404,6 +1676,33 @@
       if (video.paused) { video.play().catch(() => {}); } else { video.pause(); }
     });
   });
+  (function () {
+    const lb = document.getElementById('bannerLb');
+    const lbScroll = document.getElementById('bannerLbScroll');
+    const lbClose = document.getElementById('bannerLbClose');
+    if (!lb || !lbScroll || !lbClose) return;
+    function openLb() {
+      lb.hidden = false;
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        lbScroll.scrollTop = 0;
+        lbScroll.scrollLeft = Math.max(0, (lbScroll.scrollWidth - lbScroll.clientWidth) / 2);
+        lbClose.focus();
+      });
+    }
+    function closeLb() {
+      lb.hidden = true;
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('[data-banner-open]').forEach(el => {
+      el.addEventListener('click', openLb);
+    });
+    lbClose.addEventListener('click', closeLb);
+    lbScroll.addEventListener('click', (e) => { if (e.target === lbScroll) closeLb(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lb.hidden) closeLb();
+    });
+  })();
 </script>
 </body>
 </html>
