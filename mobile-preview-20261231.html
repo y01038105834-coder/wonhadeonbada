@@ -15,6 +15,9 @@
   f.addEventListener('load', function () {
     try {
       var d = f.contentDocument, w = f.contentWindow;
+      var st = d.createElement('style');
+      st.textContent = 'html::-webkit-scrollbar{display:none !important} html{scrollbar-width:none} body::-webkit-scrollbar{display:none !important}';
+      d.head.appendChild(st);
       var el = d.getElementById('value-pocha');
       var y = el.getBoundingClientRect().top + w.scrollY - 10;
       w.scrollTo(0, y);
